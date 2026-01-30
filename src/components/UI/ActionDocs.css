@@ -1,0 +1,124 @@
+.actions-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2rem 1.5rem;
+  margin-top: 1.5rem;
+  gap: 15px;
+}
+
+.action-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.secure-icon {
+  color: #00ff88;
+  filter: drop-shadow(0 0 5px rgba(0, 255, 136, 0.4));
+}
+
+.action-title {
+  margin: 0;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+.action-subtitle {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--text-dim);
+}
+
+.main-capture-btn {
+  background: linear-gradient(135deg, var(--primary), #00d4ff);
+  color: #000;
+  border: none;
+  padding: 14px 32px;
+  border-radius: 50px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px var(--primary-glow);
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.main-capture-btn:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px var(--primary-glow);
+}
+
+.main-capture-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  filter: grayscale(1);
+}
+
+.btn-loader {
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(0,0,0,0.1);
+  border-top: 3px solid #000;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.feature-tags {
+  display: flex;
+  gap: 8px;
+}
+
+.tag {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 6px;
+  color: var(--primary);
+  border: 1px solid var(--border);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* --- Responsive Layout for ActionDocs --- */
+
+/* Tablet & Smaller PC */
+@media (max-width: 1100px) {
+  .actions-container {
+    padding: 1rem;
+  }
+  .action-title { font-size: 0.85rem; }
+}
+
+/* Mobile Devices */
+@media (max-width: 768px) {
+  .actions-container {
+    flex-direction: column;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .action-info {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .main-capture-btn {
+    width: 100%;
+    justify-content: center;
+    order: -1; /* Puts button at the top on mobile for better UX */
+  }
+
+  .feature-tags {
+    justify-content: center;
+    width: 100%;
+  }
+}
